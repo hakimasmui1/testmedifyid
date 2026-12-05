@@ -1,4 +1,4 @@
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     @csrf
     @if($method == 'edit')
     <div class="form-group">
@@ -47,6 +47,44 @@
             <optio @if($selected == 'ATK') selected @endif>ATK</option>
         </select>
     </div>
+
+    <div class="form-group">
+    <label>Kategori Barang</label>
+
+    <div class="border rounded p-3">
+        @foreach($kategoris as $kategori)
+            <div class="form-check">
+                <input
+                    type="checkbox"
+                    class="form-check-input"
+                    name="kategori_ids[]"
+                    id="kategori_{{ $kategori->id }}"
+                    value="{{ $kategori->id }}"
+                    {{ in_array($kategori->id, $selectedKategoriIds) ? 'checked' : '' }}
+                >
+
+                <label class="form-check-label"
+                       for="kategori_{{ $kategori->id }}">
+                    {{ $kategori->nama }}
+                </label>
+            </div>
+        @endforeach
+    </div>
+</div>
+
+    <label>Gambar Barang</label>
+    <input type="file" class="form-control" name="foto" accept="image/*">
+
+    @if($method == 'edit' && isset($item) && $item->foto)
+        <div class="mt-2">
+            <img src="{{ asset('storage/' . $item->foto) }}"
+                 width="120"
+                 height="120"
+                 style="object-fit: cover;">
+
+            <p class="text-muted mt-1">Gambar saat ini</p>
+        </div>
+    @endif
 
     <button class="btn btn-primary mt-3">Submit</button>
 

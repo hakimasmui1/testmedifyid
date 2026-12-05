@@ -10,4 +10,20 @@ class MasterItem extends Model
 {
     use HasFactory;
     use SoftDeletes;
+
+    protected $table = 'master_items';
+
+    protected $fillable = [
+        'foto'
+    ];
+
+    public function kategoris()
+    {
+        return $this->belongsToMany(
+            KategoriItems::class,
+            'kategori_master_items',
+            'master_item_id',
+            'kategori_id'
+        )->withTimestamps();
+    }
 }

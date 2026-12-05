@@ -33,6 +33,20 @@
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
 
+                        {{-- Menu Master --}}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('/master-items') }}">
+                                Master Item
+                            </a>
+                        </li>
+
+                        {{-- Menu Kategori --}}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('/kategori-items') }}">
+                                Kategori Item
+                            </a>
+                        </li>
+
                     </ul>
 
                     <!-- Right Side Of Navbar -->
