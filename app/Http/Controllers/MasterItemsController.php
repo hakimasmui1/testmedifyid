@@ -150,4 +150,23 @@ class MasterItemsController extends Controller
         $random = rand(0,4);
         return $array[$random];
     }
+
+    public function exportExcel()
+    {
+        $items = MasterItem::with('kategoris')->orderBy('id', 'asc')->get();
+
+        $fileName = 'Master-Items-' . date('Y-m-d_H-i-s') . '.xls';
+
+        $headers = [
+            'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+
+        $html = view('master_items.excel.excel', compact('items'))->render();
+
+        return response("\xEF\xBB\xBF" . $html, 200, $headers);
+    }
 }
