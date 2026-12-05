@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KategoriItems;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class KategoriItemsController extends Controller
 {
@@ -81,7 +82,7 @@ class KategoriItemsController extends Controller
         // Ambil data kategori beserta relasi items (sesuaikan nama relasi di model)
         $kategori = KategoriItems::findOrFail($id);
 
-        $pdf = Pdf::loadView('kategori.pdf', [
+        $pdf = Pdf::loadView('kategori_items.pdf.pdf', [
             'kategori' => $kategori,
             'tanggalCetak' => now()->format('d-m-Y H:i:s') // Waktu saat dicetak
         ]);
