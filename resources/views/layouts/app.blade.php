@@ -47,6 +47,13 @@
                             </a>
                         </li>
 
+                        {{-- Menu Kategori --}}
+                        <li class="nav-item">
+                            <a class="nav-link"  href="{{ url('master-items/export-excel') }}">
+                                Download Master Item
+                            </a>
+                        </li>
+
                     </ul>
 
                     <!-- Right Side Of Navbar -->
