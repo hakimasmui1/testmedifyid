@@ -79,7 +79,7 @@ class KategoriItemsController extends Controller
     public function printPdf($id)
     {
         // Ambil data kategori beserta relasi items (sesuaikan nama relasi di model)
-        $kategori = Kategori::with('items')->findOrFail($id);
+        $kategori = KategoriItems::findOrFail($id);
 
         $pdf = Pdf::loadView('kategori.pdf', [
             'kategori' => $kategori,
